@@ -1,9 +1,9 @@
-# LlamaDeck
+# OllamaBay
 
 Web UI for managing Ollama models across local, Docker, and remote instances — import GGUF files, pull from HuggingFace, and browse your model library.
 
 <div style="display:flow-root">
-<img src="demo.gif" alt="LlamaDeck demo" width="400" align="right">
+<img src="demo.gif" alt="OllamaBay demo" width="400" align="right">
 </div>
 
 ## Features
@@ -52,8 +52,8 @@ Native Windows (Docker Desktop named pipes) is **not supported** for Docker sock
 | Method | Example |
 |---|---|
 | CLI flags | `python -m backend.main --port 8080 --host 127.0.0.1` |
-| Environment | `LLAMADECK_HOST=0.0.0.0 LLAMADECK_PORT=11435` |
-| Environment | `LLAMADECK_CONFIG_DIR=/path/to/config` (default: `~/.config/llamadeck`, Docker default: `/data`) |
+| Environment | `OLLAMABAY_HOST=0.0.0.0 OLLAMABAY_PORT=11435` |
+| Environment | `OLLAMABAY_CONFIG_DIR=/path/to/config` (default: `~/.config/ollamabay`, Docker default: `/data`) |
 | Config file | `config.json` inside the config directory |
 
 ## Architecture

@@ -4,7 +4,7 @@ import json
 import os
 from pathlib import Path
 
-CONFIG_DIR = Path(os.environ.get("LLAMADECK_CONFIG_DIR", Path.home() / ".config" / "llamadeck"))
+CONFIG_DIR = Path(os.environ.get("OLLAMABAY_CONFIG_DIR", Path.home() / ".config" / "ollamabay"))
 CONFIG_FILE = CONFIG_DIR / "config.json"
 DB_PATH = CONFIG_DIR / "instances.db"
 

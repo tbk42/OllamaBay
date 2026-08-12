@@ -20,7 +20,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="LlamaDeck", lifespan=lifespan)
+app = FastAPI(title="OllamaBay", lifespan=lifespan)
 
 static_dir = Path(__file__).parent / "static"
 if static_dir.is_dir():
@@ -43,20 +43,20 @@ app.include_router(tasks.router)
 
 
 def main():
-    parser = argparse.ArgumentParser(description="LlamaDeck")
+    parser = argparse.ArgumentParser(description="OllamaBay")
     parser.add_argument("--port", type=int, default=settings.port)
     parser.add_argument("--host", default=settings.host)
     parser.add_argument("--gguf-dir", default=settings.gguf_dir)
     args = parser.parse_args()
 
-    port = os.environ.get("LLAMADECK_PORT")
-    host = os.environ.get("LLAMADECK_HOST")
+    port = os.environ.get("OLLAMABAY_PORT")
+    host = os.environ.get("OLLAMABAY_HOST")
     settings.port = int(port) if port else args.port
     settings.host = host if host else args.host
     settings.gguf_dir = args.gguf_dir
     settings.save()
 
-    print(f"  LlamaDeck running at http://{args.host}:{args.port}")
+    print(f"  OllamaBay running at http://{args.host}:{args.port}")
     uvicorn.run("backend.main:app", host=args.host, port=args.port, log_level="info")
 
 

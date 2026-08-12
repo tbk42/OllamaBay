@@ -1,21 +1,26 @@
 # Changelog
 
-## [Unreleased]
-
-### Fixed
-- `LLAMADECK_HOST`/`LLAMADECK_PORT` env vars now properly override CLI args (env vars now checked after argument parsing)
-- `/data` directory permissions fixed for bind-mounted volumes (entrypoint now chowns before dropping to appuser)
-- Docker auto-discovery no longer hardcodes `http://localhost:11434` as the URL; it now extracts the actual published host port from `docker ps` output, or sets an empty string if the port is not exposed
+## [0.2.0] - 2026-08-12
 
 ### Changed
+- **Repository renamed from LlamaDeck to OllamaBay** — GitHub: `tbk42/OllamaBay`
+- All environment variables renamed: `LLAMADECK_*` → `OLLAMABAY_*` (`OLLAMABAY_HOST`, `OLLAMABAY_PORT`, `OLLAMABAY_CONFIG_DIR`)
+- Config directory renamed: `~/.config/llamadeck` → `~/.config/ollamabay`
+- Docker compose service/container renamed: `llamadeck` → `ollamabay`
+- Docker image now published as `ghcr.io/tbk42/ollamabay` (old `ghcr.io/tbk42/llamadeck` images remain for existing users)
 - Dockerfile CMD/EXPOSE simplified to static values; env vars flow through `main.py` instead
+
+### Fixed
+- `OLLAMABAY_HOST`/`OLLAMABAY_PORT` env vars now properly override CLI args (env vars now checked after argument parsing)
+- `/data` directory permissions fixed for bind-mounted volumes (entrypoint now chowns before dropping to appuser)
+- Docker auto-discovery no longer hardcodes `http://localhost:11434` as the URL; it now extracts the actual published host port from `docker ps` output, or sets an empty string if the port is not exposed
 
 ## [0.1.1] - 2026-07-15
 
 ### Changed
 - Repository fully rewritten with new project name
 - Git history cleaned: no traces of old project name in any commit
-- Docker image now published as `ghcr.io/tbk42/llamadeck`
+- Docker image now published as `ghcr.io/tbk42/ollamabay`
 
 ## [0.1.0] - 2026-07-15
 
@@ -65,5 +70,6 @@
 - `_normalize_arch()` incorrectly matched `qwen2` as `qwen2moe` — now checks exact matches before prefix matches
 - `_normalize_arch()` failed to match `command_r` (underscore in known name) — now normalizes both sides of comparison
 
-[0.1.1]: https://github.com/tbk42/LlamaDeck/releases/tag/v0.1.1
-[0.1.0]: https://github.com/tbk42/LlamaDeck/releases/tag/v0.1.0
+[0.2.0]: https://github.com/tbk42/OllamaBay/releases/tag/v0.2.0
+[0.1.1]: https://github.com/tbk42/OllamaBay/releases/tag/v0.1.1
+[0.1.0]: https://github.com/tbk42/OllamaBay/releases/tag/v0.1.0

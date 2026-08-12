@@ -5,8 +5,8 @@ Thanks for your interest! This is a small project, so here are the basics.
 ## Getting Started
 
 ```bash
-git clone https://github.com/tbk42/LlamaDeck.git
-cd LlamaDeck
+git clone https://github.com/tbk42/OllamaBay.git
+cd OllamaBay
 pip install -r requirements.txt
 python -m backend.main
 ```

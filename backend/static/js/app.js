@@ -524,7 +524,7 @@ async function showWelcomeDialog() {
   const body = document.getElementById('modal-body');
   body.innerHTML = `
     <div style="text-align:center;padding:8px 0;">
-      <h3 style="margin-bottom:8px;">Welcome to LlamaDeck</h3>
+      <h3 style="margin-bottom:8px;">Welcome to OllamaBay</h3>
       <p style="color:#8b949e;font-size:14px;margin-bottom:20px;">
         No Ollama instances are configured yet. Would you like to connect one now?
       </p>
