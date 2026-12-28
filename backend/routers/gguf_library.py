@@ -27,6 +27,8 @@ def list_gguf(instance_id: str):
         return client.list_gguf_files()
     except ValueError as e:
         raise HTTPException(404, str(e))
+    except Exception as e:
+        raise HTTPException(500, str(e))
 
 
 @router.post("/import")

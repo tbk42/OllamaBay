@@ -307,18 +307,34 @@ class OllamaClient:
             candidates.append(("container", self.container_gguf_dir))
         if self.gguf_dir:
             candidates.append(("host", self.gguf_dir))
+        # Docker manager containers mount the shared GGUF volume at /GGUF
+        # (see docker-compose.yml). Always probe it as a fallback so the
+        # library works out of the box even when instance paths are stale.
+        candidates.append(("shared", "/GGUF"))
         best = []
         for label, path in candidates:
             d = Path(path)
-            if not d.is_dir():
+            try:
+                if not d.is_dir():
+                    continue
+            except OSError:
                 continue
-            found = sorted(d.rglob("*.gguf"))
+            try:
+                found = sorted(p for p in d.rglob("*.gguf") if p.is_file())
+            except OSError:
+                continue
             if len(found) > len(best):
                 best = found
         files = []
         for f in best:
-            stat = f.stat()
-            meta = read_gguf_meta(f)
+            try:
+                stat = f.stat()
+            except OSError:
+                continue
+            try:
+                meta = read_gguf_meta(f)
+            except Exception:
+                meta = {}
             files.append({
                 "path": str(f),
                 "name": f.name,

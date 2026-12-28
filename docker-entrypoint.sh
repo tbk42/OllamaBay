@@ -12,4 +12,4 @@ if [ -S "$SOCKET" ]; then
   fi
 fi
 
-exec su appuser -c "python -m backend.main $*"
+exec su appuser -c "cd /app && python -m backend.main $*"
