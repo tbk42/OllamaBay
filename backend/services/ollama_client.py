@@ -194,9 +194,14 @@ class OllamaClient:
         container_file = self._resolve_container_path(gguf_path)
         if container_file:
             container_dir = str(Path(container_file).parent)
+            meta = read_gguf_meta(gguf_path)
+            ctx = meta.get("context_length")
+            content = f"FROM {container_file}\n"
+            if ctx:
+                content += f"PARAMETER num_ctx {ctx}\n"
             with tempfile.TemporaryDirectory() as tmpdir:
                 modelfile = Path(tmpdir) / "Modelfile"
-                modelfile.write_text(f"FROM {container_file}\n")
+                modelfile.write_text(content)
                 self._run_docker(
                     ["cp", str(modelfile), f"{self.container_id}:{container_dir}/Modelfile"],
                     check=True, capture_output=True, text=True,
@@ -223,9 +228,14 @@ class OllamaClient:
             ["cp", str(gguf_path), f"{self.container_id}:{container_path}"],
             check=True, capture_output=True, text=True,
         )
+        meta = read_gguf_meta(gguf_path)
+        ctx = meta.get("context_length")
+        content = f"FROM {container_path}\n"
+        if ctx:
+            content += f"PARAMETER num_ctx {ctx}\n"
         with tempfile.TemporaryDirectory() as tmpdir:
             modelfile = Path(tmpdir) / "Modelfile"
-            modelfile.write_text(f"FROM {container_path}\n")
+            modelfile.write_text(content)
             self._run_docker(
                 ["cp", str(modelfile), f"{self.container_id}:/tmp/ollama-import/Modelfile"],
                 check=True, capture_output=True, text=True,
@@ -253,9 +263,14 @@ class OllamaClient:
 
     def _local_import(self, gguf_path: str, model_name: str) -> None:
         gguf_path = Path(gguf_path).resolve()
+        meta = read_gguf_meta(gguf_path)
+        ctx = meta.get("context_length")
+        content = f"FROM {gguf_path}\n"
+        if ctx:
+            content += f"PARAMETER num_ctx {ctx}\n"
         with tempfile.TemporaryDirectory() as tmpdir:
             modelfile = Path(tmpdir) / "Modelfile"
-            modelfile.write_text(f"FROM {gguf_path}\n")
+            modelfile.write_text(content)
             try:
                 r = subprocess.run(
                     ["ollama", "create", model_name, "-f", str(modelfile)],
